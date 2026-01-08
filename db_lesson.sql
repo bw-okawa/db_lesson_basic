@@ -60,3 +60,6 @@ ORDER BY
 -- department_id が 1 のレコードを対象に、
 -- name、email、age という3つのカラムを取得している。
 -- 取得したレコードは created_at カラムの昇順で並び替えている。
+
+--Q11まで完了
+
