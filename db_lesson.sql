@@ -47,6 +47,17 @@ INSERT INTO reports (person_id, content) VALUES
 (9, '採用面接の準備と応募者対応を行いました'),
 (10,'社内システムの設定変更と動作確認を行いました');
 
+-- Q4 department_id が NULL の人を更新
+UPDATE people
+SET department_id = 1
+WHERE department_id IS NULL;
+
+-- Q5 男性を年齢の降順で取得
+SELECT name, age
+FROM people
+WHERE gender = 1
+ORDER BY age DESC;
+
 -- Q6
 SELECT
   `name`, `email`, `age`
@@ -60,3 +71,38 @@ ORDER BY
 -- department_id が 1 のレコードを対象に、
 -- name、email、age という3つのカラムを取得している。
 -- 取得したレコードは created_at カラムの昇順で並び替えている。
+
+-- Q7 20代女性と40代男性
+SELECT name
+FROM people
+WHERE
+  (gender = 2 AND age BETWEEN 20 AND 29)
+  OR
+  (gender = 1 AND age BETWEEN 40 AND 49);
+
+-- Q8 営業部の人を年齢昇順
+SELECT *
+FROM people
+WHERE department_id = 1
+ORDER BY age ASC;
+
+-- Q9 開発部女性の平均年齢
+SELECT AVG(age) AS average_age
+FROM people
+WHERE department_id = 2
+AND gender = 2;
+
+-- Q10 名前・部署名・日報内容
+SELECT
+  p.name,
+  d.name AS department_name,
+  r.content
+FROM reports r
+JOIN people p ON r.person_id = p.person_id
+JOIN departments d ON p.department_id = d.department_id;
+
+-- Q11 日報未提出者
+SELECT p.name
+FROM people p
+LEFT JOIN reports r ON p.person_id = r.person_id
+WHERE r.report_id IS NULL;
